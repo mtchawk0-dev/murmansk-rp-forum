@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Murmansk RP — Официальный Форум</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111010;
+    --bg2: #181716;
+    --bg3: #1f1d1b;
+    --orange: #e85c00;
+    --orange2: #ff7a1a;
+    --amber: #ffb347;
+    --text: #e8e0d5;
+    --muted: #7a7068;
+    --border: #2a2520;
+    --white: #f5f0eb;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'IBM Plex Sans',sans-serif; padding-top: 4px; }
+
+  body::before {
+    content:'';
+    position:fixed; top:0; left:0; right:0; height:4px;
+    background: repeating-linear-gradient(90deg, var(--orange) 0, var(--orange) 20px, var(--amber) 20px, var(--amber) 40px);
+    z-index:1100;
+  }
+
+  header { background: var(--bg2); border-bottom: 1px solid var(--border); padding: 0; position: relative; z-index: 100; }
+  .header-top { max-width:1280px; margin:0 auto; display:flex; align-items:stretch; justify-content:space-between; height:68px; }
+  .logo { display:flex; align-items:center; gap:0; padding-left: 32px; cursor: pointer; }
+  .logo-block { background: var(--orange); height:100%; display:flex; align-items:center; padding: 0 24px; clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); padding-right: 40px; }
+  .logo-text { font-family:'Bebas Neue',sans-serif; font-size:28px; letter-spacing:3px; color:#fff; }
+  .logo-sub-area { padding: 0 30px; display:flex; flex-direction:column; justify-content:center; }
+  .logo-sub { font-size:10px; letter-spacing:4px; text-transform:uppercase; color:var(--muted); }
+
+  nav { display:flex; align-items:center; gap:0; margin: 0 20px; }
+  nav a { padding: 0 18px; height:68px; display:flex; align-items:center; font-size:13px; font-weight:500; letter-spacing:1px; text-transform:uppercase; color:var(--muted); text-decoration:none; border-bottom:3px solid transparent; transition: all .2s; cursor: pointer; }
+  nav a:hover, nav a.act { color:var(--text); border-bottom-color:var(--orange); }
+
+  .header-actions { display:flex; align-items:center; gap:12px; padding-right:32px; }
+  .btn { padding:9px 22px; font-size:12px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; cursor:pointer; border:none; text-decoration:none; font-family:'IBM Plex Sans',sans-serif; display: inline-flex; align-items: center; justify-content: center; }
+  .btn-outline { background:transparent; border:1px solid var(--border); color:var(--muted); }
+  .btn-outline:hover { border-color:var(--orange); color:var(--orange); }
+  .btn-orange { background:var(--orange); color:#fff; }
+  .btn-orange:hover { background:var(--orange2); }
+
+  /* Нативный стиль иконки профиля в хедере */
+  .header-avatar { width: 38px; height: 38px; background: var(--bg3); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; cursor: pointer; position: relative; overflow: hidden; }
+  .header-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .header-avatar::after { content: ''; position: absolute; bottom: 0; right: 0; width: 8px; height: 8px; background: #22c55e; border: 1px solid var(--bg); border-radius: 50%; }
+
+  /* Hero */
+  .hero { background: linear-gradient(135deg, #1a0e00 0%, #0f0f0f 50%, #0a0e1a 100%); border-bottom:1px solid var(--border); position:relative; overflow:hidden; }
+  .hero::after { content:'MURMANSK RP'; position:absolute; right:-20px; top:50%; transform:translateY(-50%); font-family:'Bebas Neue',sans-serif; font-size:180px; letter-spacing:10px; color:rgba(232,92,0,0.03); white-space:nowrap; pointer-events:none; }
+  .hero-inner { max-width:1280px; margin:0 auto; padding:50px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .hero-eyebrow { font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--orange); letter-spacing:3px; text-transform:uppercase; margin-bottom:16px; }
+  .hero h1 { font-family:'Bebas Neue',sans-serif; font-size:72px; line-height:0.95; color:var(--white); letter-spacing:2px; }
+  .hero h1 em { color:var(--orange); font-style:normal; }
+  .hero-desc { margin-top:20px; color:var(--muted); font-size:15px; line-height:1.7; max-width:480px; }
+  
+  .hero-stats { display:flex; gap:2px; }
+  .stat-box { background:var(--bg3); border:1px solid var(--border); padding:20px 28px; text-align:center; min-width:110px; }
+  .stat-box:first-child { border-left:3px solid var(--orange); }
+  .stat-num { font-family:'Bebas Neue',sans-serif; font-size:38px; color:var(--orange2); letter-spacing:1px; }
+  .stat-label { font-family:'IBM Plex Mono',monospace; font-size:10px; color:var(--muted); text-transform:uppercase; letter-spacing:2px; margin-top:2px; }
+
+  /* Блок Новостей */
+  .news-section { max-width:1280px; margin: 24px auto 0; padding: 0 32px; }
+  .news-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-top: 12px; }
+  .news-card { background: var(--bg2); border: 1px solid var(--border); border-left: 3px solid var(--amber); padding: 16px; display: none; }
+  .news-card.visible { display: block; }
+  .news-date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--orange); margin-bottom: 6px; }
+  .news-title { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 6px; }
+  .news-body { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* Сетка контента */
+  .wrapper { max-width:1280px; margin:0 auto; padding:24px 32px 60px; display:grid; grid-template-columns:1fr 280px; gap:28px; }
+  .action-bar { display: flex; justify-content: flex-start; margin-bottom: 20px; }
+
+  /* Разделы и таблицы */
+  .cat-block { margin-bottom:32px; display: none; }
+  .cat-block.visible { display: block; }
+  .cat-title-bar { display:flex; align-items:center; justify-content:space-between; padding:12px 0; margin-bottom:2px; border-top:2px solid var(--orange); }
+  .cat-name { font-family:'Bebas Neue',sans-serif; font-size:22px; letter-spacing:3px; color:var(--white); }
+  
+  .forum-table { width:100%; border-collapse:collapse; }
+  .forum-table tr { border-bottom:1px solid var(--border); transition:background .15s; }
+  .forum-table tr:last-child { border:none; }
+  .forum-table tr:hover { background:var(--bg3); }
+  .forum-table td { padding:14px 16px; vertical-align:middle; }
+  .td-icon { width:48px; }
+  .f-icon { width:40px; height:40px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:18px; background:var(--bg3); }
+  .td-info { width:100%; }
+  .f-name { font-weight:600; font-size:14px; color:var(--white); margin-bottom:3px; display: flex; align-items: center; }
+  .f-badge { display:inline-block; background:var(--orange); color:#fff; font-size:9px; font-weight:600; letter-spacing:2px; padding:2px 6px; margin-left:8px; text-transform:uppercase; }
+  .f-desc { font-size:12px; color:var(--muted); }
+  .td-num { text-align:center; white-space:nowrap; padding: 0 15px; }
+  .f-num { font-family:'Bebas Neue',sans-serif; font-size:26px; color:var(--text); }
+  .f-nlabel { font-family:'IBM Plex Mono',monospace; font-size:9px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; }
+  .td-last { width:200px; }
+  .f-last { font-size:12px; color:var(--muted); line-height:1.5; }
+  .f-last span { color:var(--orange); font-size:11px; font-weight:600; }
+
+  /* Виджеты сайдбара */
+  .side-widget { background:var(--bg2); border:1px solid var(--border); margin-bottom:16px; }
+  .side-head { padding:12px 16px; background:var(--bg3); font-family:'Bebas Neue',sans-serif; font-size:16px; letter-spacing:3px; color:var(--orange2); border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px; }
+  .side-body { padding:16px; }
+
+  .user-item { display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); }
+  .user-item:last-child { border:none; }
+  .av { width:30px; height:30px; background:var(--orange); display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; color:#fff; flex-shrink:0; font-family:'IBM Plex Mono', monospace; }
+  .uname { font-size:13px; color:var(--text); font-weight: 500; }
+  .urole { font-size:10px; color:var(--muted); font-family:'IBM Plex Mono',monospace; }
+  .udot { width:6px; height:6px; background:#22c55e; margin-left:auto; flex-shrink:0; }
+
+  /* Рабочие теги */
+  .tag-cloud { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { background:var(--bg3); border:1px solid var(--border); color:var(--muted); font-size:11px; font-family:'IBM Plex Mono',monospace; padding:4px 10px; cursor:pointer; user-select: none; transition: all 0.2s; }
+  .tag:hover { border-color:var(--orange); color:var(--orange); }
+  .tag.pop { border-color:rgba(232,92,0,0.4); color:var(--orange2); background:rgba(232,92,0,0.08); }
+
+  /* Окна отображения */
+  .page-view { display: none; }
+  .page-view.active { display: block; }
+
+  /* ДИСКОРД ПРОФИЛЬ ПАНЕЛЬ */
+  .discord-panel-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.6); z-index: 1000; display: none; justify-content: flex-end; }
+  .discord-panel { width: 480px; height: 100%; background: #2f3136; border-left: 1px solid var(--border); display: grid; grid-template-columns: 140px 1fr; transition: transform 0.2s ease-in-out; transform: translateX(100%); }
+  .discord-panel.open { transform: translateX(0); }
+  
+  /* Левое меню профиля */
+  .dp-sidebar { background: #202225; padding: 20px 10px; display: flex; flex-direction: column; gap: 8px; border-right: 1px solid #202225; }
+  .dp-menu-btn { background: transparent; border: none; color: #b9bbbe; padding: 10px; text-align: left; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+  .dp-menu-btn:hover, .dp-menu-btn.active { color: #fff; background: #34373c; border-radius: 4px; }
+
+  /* Правое тело профиля */
+  .dp-body { background: #36393f; display: flex; flex-direction: column; overflow-y: auto; color: #dcddde; }
+  
+  /* Шапка профиля в стиле Discord */
+  .dp-banner-container { position: relative; }
+  .dp-banner { height: 100px; background: var(--orange); }
+  .dp-banner.is-admin { background: linear-gradient(90deg, #e85c00 0%, #ffb347 100%); }
+  .dp-avatar-wrapper { position: absolute; left: 16px; top: 52px; width: 80px; height: 80px; background: #36393f; border-radius: 50%; padding: 6px; }
+  .dp-avatar { width: 100%; height: 100%; background: #2f3136; border-radius: 50%; overflow: hidden; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: bold; color: #fff; }
+  .dp-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  
+  /* Контент карточки профиля */
+  .dp-user-card { padding: 45px 16px 16px; background: #18191c; margin: 16px; border-radius: 8px; }
+  .dp-username { font-size: 20px; font-weight: 600; color: #fff; }
+  .dp-custom-status { font-size: 13px; color: #b9bbbe; margin: 4px 0 12px; font-family: 'IBM Plex Mono', monospace; }
+  .dp-divider { height: 1px; background: #2f3136; margin: 12px 0; }
+  .dp-section-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #b9bbbe; letter-spacing: 0.5px; margin-bottom: 6px; }
+  
+  /* Роли внутри профиля */
+  .dp-roles { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .dp-role-badge { background: #2f3136; border: 1px solid #4f545c; border-radius: 4px; padding: 4px 8px; font-size: 11px; color: #ho; display: inline-flex; align-items: center; gap: 4px; }
+  .dp-role-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); }
+
+  /* Специфические блоки контента в профиле */
+  .dp-subcontent { padding: 16px; display: none; }
+  .dp-subcontent.active { display: block; }
+  .dp-balance-header { font-family: 'Bebas Neue', sans-serif; font-size: 24px; letter-spacing: 1px; color: var(--white); margin-bottom: 12px; }
+  
+  /* Сетка Дейли Пасса */
+  .pass-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+  .pass-day { background: #2f3136; border: 1px solid #4f545c; border-radius: 4px; padding: 10px 4px; text-align: center; font-size: 12px; }
+  .pass-day.claimed { border-color: var(--orange); background: rgba(232,92,0,0.1); }
+  .pass-day-num { font-weight: bold; color: #fff; font-family: 'IBM Plex Mono', monospace; }
+  .pass-day-reward { font-size: 11px; color: var(--amber); margin-top: 4px; }
+
+  /* АДМИН-ПАНЕЛЬ СЕТКА */
+  .admin-container { max-width: 1280px; margin: 30px auto; padding: 0 32px; display: grid; grid-template-columns: 240px 1fr; gap: 30px; }
+  .admin-menu { background: var(--bg2); border: 1px solid var(--border); height: max-content; }
+  .admin-menu-item { padding: 14px 20px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); cursor: pointer; border-bottom: 1px solid var(--border); }
+  .admin-menu-item:hover, .admin-menu-item.active { background: var(--bg3); color: var(--orange); border-left: 3px solid var(--orange); }
+  .admin-content { background: var(--bg2); border: 1px solid var(--border); padding: 24px; }
+  .admin-header { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 2px; color: var(--white); margin-bottom: 20px; border-bottom: 1px solid var(--border); padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  
+  /* Элементы форм */
+  .form-group { margin-bottom:16px; }
+  .form-group label { display: block; font-size: 12px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; letter-spacing: 1px; }
+  .form-control { width: 100%; background: var(--bg3); border: 1px solid var(--border); padding: 10px 14px; color: var(--text); font-family: inherit; font-size: 14px; }
+  .form-control:focus { border-color: var(--orange); outline: none; }
+  
+  .admin-table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+  .admin-table th { background: var(--bg3); text-align: left; padding: 12px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+  .admin-table td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 13px; vertical-align: middle; }
+  
+  .action-btn-danger { background: #dc2626; color: #fff; padding: 4px 10px; font-size: 11px; text-transform: uppercase; font-weight: 600; border: none; cursor: pointer; }
+  .action-btn-danger:hover { background: #b91c1c; }
+  .action-btn-success { background: #16a34a; color: #fff; padding: 4px 10px; font-size: 11px; text-transform: uppercase; font-weight: 600; border: none; cursor: pointer; }
+  .action-btn-success:hover { background: #15803d; }
+
+  /* Системные окна авторизации */
+  .auth-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); z-index: 2000; display: none; align-items: center; justify-content: center; }
+  .auth-box { background: var(--bg2); border: 1px solid var(--border); border-top: 4px solid var(--orange); width: 360px; padding: 30px; }
+  .empty-state { text-align: center; padding: 30px; color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo" onclick="switchView('main')">
+      <div class="logo-block"><span class="logo-text">Murmansk RP</span></div>
+      <div class="logo-sub-area"><div class="logo-sub">Официальный Форум Проекта</div></div>
+    </div>
+    <nav>
+      <a id="nav-main" class="act" onclick="switchView('main')">Форум</a>
+      <a id="nav-admin" onclick="switchView('admin')">Админ-панель</a>
+    </nav>
+    <div class="header-actions" id="auth-header-zone">
+      </div>
+  </div>
+</header>
+
+<div id="view-main" class="page-view active">
+  
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-eyebrow">// Игровой сервер Мурманск</div>
+        <h1>Северный<br><em>Рубеж</em></h1>
+        <div class="hero-desc">Официальная коммуникационная платформа игрового сервера Murmansk RolePlay. Сводки новостей, нормативно-правовая база фракций и кейсы.</div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-box"><div class="stat-num" id="stat-forums">0</div><div class="stat-label">Форумов</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-news">0</div><div class="stat-label">Новостей</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-cases">0</div><div class="stat-label">Кейсов</div></div>
+        <div class="stat-box"><div class="stat-num">2026</div><div class="stat-label">Год</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="news-section">
+    <div class="side-widget" style="margin-bottom:0;">
+      <div class="side-head">⚡ Новости Проекта</div>
+    </div>
+    <div class="news-grid" id="news-container">
+      </div>
+  </div>
+
+  <div class="wrapper">
+    <main>
+      <div class="action-bar">
+        <button class="btn btn-orange" onclick="triggerCreateForumShortcut()">+ Создать форум</button>
+      </div>
+
+      <div id="forums-list-container">
+        </div>
+    </main>
+
+    <aside class="sidebar">
+      <div class="side-widget">
+        <div class="side-head">// Теги</div>
+        <div class="side-body">
+          <div class="tag-cloud" id="tags-container">
+            <span class="tag pop" onclick="filterByTag('all')">#Все</span>
+            <span class="tag" onclick="filterByTag('Новости')">#Новости</span>
+            <span class="tag" onclick="filterByTag('Объявления')">#Объявления</span>
+            <span class="tag" onclick="filterByTag('Правила')">#Правила</span>
+            <span class="tag" onclick="filterByTag('СМИ')">#СМИ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-widget">
+        <div class="side-head">👑 Топ активных игроков</div>
+        <div class="side-body" id="top-players-container">
+          </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<div id="view-admin" class="page-view">
+  <div id="admin-dashboard-block" class="admin-container">
+    <aside class="admin-menu">
+      <div class="admin-menu-item active" id="ab-forums" onclick="switchAdminTab('forums')">Управление форумами</div>
+      <div class="admin-menu-item" id="ab-cases" onclick="switchAdminTab('cases')">Управление кейсами</div>
+      <div class="admin-menu-item" id="ab-news" onclick="switchAdminTab('news')">Управление новостями</div>
+      <div class="admin-menu-item" id="ab-roles" onclick="switchAdminTab('roles')">Выдача ролей</div>
+      <div class="admin-menu-item" id="ab-balance" onclick="switchAdminTab('balance')">Баланс игроков</div>
+      <div class="admin-menu-item" id="ab-tickets" onclick="switchAdminTab('tickets')">Жалобы и Апелляции</div>
+    </aside>
+
+    <main class="admin-content">
+      <div id="at-forums" class="admin-tab-content">
+        <div class="admin-header">Создать форумный раздел</div>
+        <div style="background: var(--bg3); padding: 16px; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+          <div class="form-group"><label>Название категории</label><input type="text" id="af-cat" class="form-control" placeholder="ГОС. СТРУКТУРЫ"></div>
+          <div class="form-group"><label>Подраздел</label><input type="text" id="af-name" class="form-control" placeholder="Управление ФСБ"></div>
+          <div class="form-group" style="grid-column: span 2"><label>Описание</label><input type="text" id="af-desc" class="form-control" placeholder="Информационная ветка..."></div>
+          <div class="form-group"><label>Тег привязки</label>
+            <select id="af-tag" class="form-control">
+              <option value="Новости">Новости</option>
+              <option value="Объявления">Объявления</option>
+              <option value="Правила" selected>Правила</option>
+              <option value="СМИ">СМИ</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Иконка / Emoji</label><input type="text" id="af-icon" class="form-control" value="📁"></div>
+          <div style="grid-column: span 2; display: flex; justify-content: flex-end;"><button class="btn btn-orange" onclick="admAddForum()">Создать</button></div>
+        </div>
+        <table class="admin-table"><thead><tr><th>Категория</th><th>Название</th><th>Тег</th><th>Действие</th></tr></thead><tbody id="tbl-forums"></tbody></table>
+      </div>
+
+      <div id="at-cases" class="admin-tab-content" style="display:none;">
+        <div class="admin-header">Добавить кейс в систему</div>
+        <div style="background: var(--bg3); padding: 16px; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+          <div class="form-group"><label>Название кейса</label><input type="text" id="ac-name" class="form-control" placeholder="Кейс №044: Контрабанда порта"></div>
+          <div class="form-group"><label>Статус / Рейтинг</label><input type="text" id="ac-badge" class="form-control" placeholder="HOT"></div>
+          <div class="form-group" style="grid-column: span 2"><label>Краткое содержание дела</label><input type="text" id="ac-desc" class="form-control" placeholder="Материалы уголовного дела..."></div>
+          <div style="grid-column: span 2; display: flex; justify-content: flex-end;"><button class="btn btn-orange" onclick="admAddCase()">Добавить кейс</button></div>
+        </div>
+        <table class="admin-table"><thead><tr><th>Название дела</th><th>Метка</th><th>Действие</th></tr></thead><tbody id="tbl-cases"></tbody></table>
+      </div>
+
+      <div id="at-news" class="admin-tab-content" style="display:none;">
+        <div class="admin-header">Опубликовать новость</div>
+        <div style="background: var(--bg3); padding: 16px; border: 1px solid var(--border); margin-bottom: 20px;">
+          <div class="form-group"><label>Заголовок новости</label><input type="text" id="an-title" class="form-control" placeholder="Технические работы"></div>
+          <div class="form-group"><label>Контент</label><textarea id="an-body" class="form-control" rows="3"></textarea></div>
+          <div style="display: flex; justify-content: flex-end;"><button class="btn btn-orange" onclick="admAddNews()">Выпустить новость</button></div>
+        </div>
+        <table class="admin-table"><thead><tr><th>Дата</th><th>Заголовок</th><th>Действие</th></tr></thead><tbody id="tbl-news"></tbody></table>
+      </div>
+
+      <div id="at-roles" class="admin-tab-content" style="display:none;">
+        <div class="admin-header">Управление служебными ролями</div>
+        <div style="background: var(--bg3); padding: 16px; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+          <div class="form-group">
+            <label>Выберите сотрудника (Статик)</label>
+            <select id="ar-player" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label>Присвоить роль</label>
+            <select id="ar-role" class="form-control">
+              <option value="Мл.Модератор">Мл.Модератор</option>
+              <option value="Модератор">Модератор</option>
+              <option value="Ст.Модератор">Ст.Модератор</option>
+              <option value="Мл.Администратор">Мл.Администратор</option>
+              <option value="Администратор">Администратор</option>
+              <option value="Ст.Администратор">Ст.Администратор</option>
+              <option value="Логгер">Логгер</option>
+              <option value="СЗА">СЗА</option>
+              <option value="СЗМ">СЗМ</option>
+              <option value="Гл.Администратор">Гл.Администратор</option>
+              <option value="Создатель">Создатель</option>
+              <option value="Разработчик ботов и безопасности">Разработчик ботов и безопасности</option>
+            </select>
+          </div>
+          <div style="grid-column: span 2; display: flex; justify-content: flex-end; gap:10px;">
+            <button class="btn btn-outline" style="border-color:#dc2626; color:#dc2626;" onclick="admChangeRole(false)">Снять роль</button>
+            <button class="btn btn-orange" onclick="admChangeRole(true)">Выдать роль</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="at-balance" class="admin-tab-content" style="display:none;">
+        <div class="admin-header">Корректировка счетов</div>
+        <div style="background: var(--bg3); padding: 16px; border: 1px solid var(--border); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+          <div class="form-group"><label>Игрок</label><select id="ab-p-select" class="form-control"></select></div>
+          <div class="form-group"><label>Сумма ($)</label><input type="number" id="ab-p-amount" class="form-control" value="5000"></div>
+          <div style="grid-column: span 2; display: flex; justify-content: flex-end;"><button class="btn btn-orange" onclick="admUpdateBalance()">Обновить баланс</button></div>
+        </div>
+      </div>
+
+      <div id="at-tickets" class="admin-tab-content" style="display:none;">
+        <div class="admin-header">Архивы и обработка обращений</div>
+        <div id="admin-tickets-container"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<div id="modal-auth" class="auth-overlay">
+  <div class="auth-box">
+    <div style="font-family:'Bebas Neue',sans-serif; font-size:24px; text-align:center; margin-bottom:20px; color:#fff;" id="auth-title">Привязка Discord</div>
+    <div class="form-group">
+      <label>Discord никнейм (Пример: sasha_nord)</label>
+      <input type="text" id="auth-discord-name" class="form-control" placeholder="User_RP">
+    </div>
+    <div class="form-group">
+      <label>Игровой Ник (Имя_Фамилия)</label>
+      <input type="text" id="auth-rp-name" class="form-control" placeholder="Dmitry_Smirnov">
+    </div>
+    <div class="form-group">
+      <label>Желаемая роль доступа</label>
+      <select id="auth-role-select" class="form-control">
+        <option value="Игрок">Обычный Игрок</option>
+        <option value="Разработчик ботов и безопасности">Разработчик ботов и безопасности (Full Access)</option>
+        <option value="Мл.Модератор">Мл.Модератор</option>
+      </select>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:20px;">
+      <button class="btn btn-outline" style="flex:1" onclick="closeAuthModal()">Отмена</button>
+      <button class="btn btn-orange" style="flex:1" onclick="processAuthSubmit()">Подключить</button>
+    </div>
+  </div>
+</div>
+
+<div id="discord-overlay" class="discord-panel-overlay" onclick="closeDiscordPanel()">
+  <div class="discord-panel" id="discord-panel-card" onclick="event.stopPropagation()">
+    <div class="dp-sidebar">
+      <button class="dp-menu-btn active" id="dp-tab-main-btn" onclick="switchDpTab('main')">Профиль</button>
+      <button class="dp-menu-btn" id="dp-tab-shop-btn" onclick="switchDpTab('shop')">Магазин</button>
+      <button class="dp-menu-btn" id="dp-tab-forums-btn" onclick="switchDpTab('forums')">Мои форумы</button>
+      <button class="dp-menu-btn" id="dp-tab-top-btn" onclick="switchDpTab('top')">Топ по балансу</button>
+      <button class="dp-menu-btn" id="dp-tab-other-btn" onclick="switchDpTab('other')">Транзакции</button>
+      <button class="dp-menu-btn" onclick="logoutSession()" style="color:#f04747; margin-top:auto;">Выйти</button>
+    </div>
+    <div class="dp-body">
+      <div id="dp-tab-main" class="dp-subcontent active">
+        <div class="dp-banner-container">
+          <div class="dp-banner" id="dp-profile-banner"></div>
+          <div class="dp-avatar-wrapper">
+            <div class="dp-avatar" id="dp-avatar-box">M</div>
+          </div>
+        </div>
+        <div class="dp-user-card">
+          <div class="dp-username" id="dp-card-name">User_RP</div>
+          <div class="dp-custom-status">Статус: В игре на Murmansk RP</div>
+          
+          <div class="dp-divider"></div>
+          
+          <div class="dp-section-title">Баланс аккаунта</div>
+          <div style="font-size:18px; font-weight:bold; color:var(--amber); margin-bottom:12px;" id="dp-card-balance">0 $</div>
+
+          <div class="dp-section-title">Ежедневный Пасс</div>
+          <div class="pass-grid" id="dp-pass-container"></div>
+
+          <div class="dp-divider"></div>
+          <div class="dp-section-title">Системный Статик</div>
+          <div style="font-family:monospace; font-size:12px; margin-bottom:8px;" id="dp-card-static">ID: #00000</div>
+
+          <div class="dp-section-title">Дата регистрации</div>
+          <div style="font-size:13px; margin-bottom:12px;" id="dp-card-regdate">29.05.2026</div>
+
+          <div class="dp-section-title">Роли на сервере</div>
+          <div class="dp-roles" id="dp-card-roles"></div>
+        </div>
+      </div>
+
+      <div id="dp-tab-shop" class="dp-subcontent">
+        <div class="dp-balance-header">Северный Военторг</div>
+        <p style="font-size:13px; color:#b9bbbe; margin-bottom:15px;">Тратьте свои заработанные на форуме средства на эксклюзивное имущество.</p>
+        <div style="background:#202225; padding:12px; border-radius:4px; margin-bottom:8px;">
+          <div style="font-weight:bold; color:#fff;">Автомобиль ГАЗ Тигр</div>
+          <div style="font-size:12px; color:var(--amber);">Цена: 50 000 $</div>
+        </div>
+        <div style="background:#202225; padding:12px; border-radius:4px;">
+          <div style="font-weight:bold; color:#fff;">Эксклюзивная форма ФСБ "Альфа"</div>
+          <div style="font-size:12px; color:var(--amber);">Цена: 15 000 $</div>
+        </div>
+      </div>
+
+      <div id="dp-tab-forums" class="dp-subcontent">
+        <div class="dp-balance-header">Отслеживание тем</div>
+        <div id="dp-my-forums-list" style="font-size:13px; color:#b9bbbe;">Вы еще не создавали форумных веток.</div>
+      </div>
+
+      <div id="dp-tab-top" class="dp-subcontent">
+        <div class="dp-balance-header">Олигархи Мурманска</div>
+        <div id="dp-top-balance-list"></div>
+      </div>
+
+      <div id="dp-tab-other" class="dp-subcontent">
+        <div class="dp-balance-header">Финансовые логи</div>
+        <div style="font-family:monospace; font-size:12px; color:#8e9297;">
+          [18:42:01] Инициализация аккаунта +150$ (Day 1 Pass)<br>
+          [18:45:10] Синхронизация с Discord API выполнена.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Хранилища LocalStorage
+  let forums = JSON.parse(localStorage.getItem('m_forums')) || [];
+  let news = JSON.parse(localStorage.getItem('m_news')) || [];
+  let cases = JSON.parse(localStorage.getItem('m_cases')) || [];
+  let players = JSON.parse(localStorage.getItem('m_players')) || [];
+  
+  // Текущая сессия
+  let currentUser = JSON.parse(sessionStorage.getItem('m_current_user')) || null;
+  let currentTagFilter = 'all';
+
+  // Инициализация дефолтных данных (если хранилище пустое)
+  if(forums.length === 0 && cases.length === 0 && news.length === 0) {
+    forums = [
+      { id: 101, cat: "ПРАВИЛА", name: "Общий свод законов КоАП и УК РФ", desc: "Обязательно к ознакомлению для всех граждан и сотрудников силовых структур.", tag: "Правила", icon: "⚖️", topics: 5, posts: 120, author: "System", time: "Вчера" },
+      { id: 102, cat: "СОЗДАТЬ ФОРУМ", name: "Подача заявлений на регистрацию партии", desc: "Официальный прием документов для регистрации политических объединений.", tag: "Объявления", icon: "📝", topics: 2, posts: 14, author: "Developer", time: "2 ч. назад" }
+    ];
+    cases = [
+      { id: 201, name: "Кейс №001: Захват Мурманского Судостроительного Завода", desc: "Полномасштабная операция ФСБ против ОПГ «Северные». Конфисковано сырье и оружие.", badge: "HOT" },
+      { id: 202, name: "Кейс №002: Перехват контрабанды в Кольском заливе", desc: "Следственные действия в отношении сухогруза, прибывшего под нейтральным флагом.", badge: "NEW" },
+      { id: 203, name: "Кейс №003: Коррупционные схемы в Мэрии", desc: "Рассекреченные аудиоматериалы управления «М» по делу о растрате бюджетных средств.", badge: "INFO" },
+      { id: 204, name: "Кейс №004: Вооруженное нападение на инкассаторов", desc: "Архивное дело по факту перестрелки на перекрестке Ленина и Профсоюзов.", badge: "CLOSED" }
+    ];
+    news = [
+      { id: 301, date: "29.05.2026", title: "Глобальный патч: Логистический Порт и Новая Ветка ФСБ", body: "Мы обновили береговую линию, добавили интерьеры для УМВД и расширили полномочия следователей." }
+    ];
+    players = [
+      { staticId: 1044, discord: "rbib_boss", rpName: "Matvey_Severov", role: "Разработчик ботов и безопасности", balance: 150000, regDate: "01.05.2026", claimedDays: [1, 2] },
+      { staticId: 1120, discord: "alex_fedorov", rpName: "Alex_Fedorov", role: "Администратор", balance: 45000, regDate: "12.05.2026", claimedDays: [1] }
+    ];
+    saveAll();
+  }
+
+  // Генерация фейковых тикетов для демонстрации прав ролей
+  let tickets = [
+    { id: 1, type: "жалоба", target: "игрок", title: "Жалоба на DM от Vasya_Pupkin", status: "Открыта", desc: "Расстрелял машину без причины у КПП." },
+    { id: 2, type: "жалоба", target: "админ", title: "Жалоба на администратора Alex_Fedorov", status: "Открыта", desc: "Выдал мут за обычный игровой спор." },
+    { id: 3, type: "апелляция", target: "общая", title: "Апелляция игрока Egor_Koltsov", status: "Открыта", desc: "Прошу пересмотреть бан за обход системы." }
+  ];
+
+  function saveAll() {
+    localStorage.setItem('m_forums', JSON.stringify(forums));
+    localStorage.setItem('m_news', JSON.stringify(news));
+    localStorage.setItem('m_cases', JSON.stringify(cases));
+    localStorage.setItem('m_players', JSON.stringify(players));
+  }
+
+  // Роутинг страниц
+  function switchView(viewName) {
+    document.querySelectorAll('.page-view').forEach(el => el.classList.remove('active'));
+    document.getElementById('nav-main').classList.remove('act');
+    document.getElementById('nav-admin').classList.remove('act');
+
+    if(viewName === 'main') {
+      document.getElementById('view-main').classList.add('active');
+      document.getElementById('nav-main').classList.add('act');
+      renderClientAll();
+    } else if(viewName === 'admin') {
+      if(!currentUser) { alert('Для доступа к админ-панели необходимо авторизоваться!'); return; }
+      if(!checkAccess(currentUser.role, 'Управление форумами')) {
+        alert('Ваша роль не имеет доступа к инженерной админ-панели!');
+        return;
+      }
+      document.getElementById('view-admin').classList.add('active');
+      document.getElementById('nav-admin').classList.add('act');
+      switchAdminTab('forums');
+    }
+  }
+
+  // Роутинг вкладок админки
+  function switchAdminTab(tabName) {
+    document.querySelectorAll('.admin-tab-content').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.admin-menu-item').forEach(el => el.classList.remove('active'));
+    
+    document.getElementById(`at-${tabName}`).style.display = 'block';
+    document.getElementById(`ab-${tabName}`).classList.add('active');
+    renderAdminTables();
+  }
+
+  // Плавное переключение вкладок внутри Дискорд-профиля
+  function switchDpTab(tabName) {
+    document.querySelectorAll('.dp-subcontent').forEach(el => el.style.display = 'none');
+    document.querySelectorAll('.dp-menu-btn').forEach(el => el.classList.remove('active'));
+    
+    document.getElementById(`dp-tab-${tabName}`).style.display = 'block';
+    document.getElementById(`dp-tab-${tabName}-btn`).classList.add('active');
+  }
+
+  // Система контроля доступом на основе иерархии ролей
+  function checkAccess(role, action) {
+    const hierarchy = {
+      "Игрок": 0,
+      "Мл.Модератор": 1,
+      "Модератор": 2,
+      "Ст.Модератор": 3,
+      "Мл.Администратор": 4,
+      "Администратор": 5,
+      "Ст.Администратор": 6,
+      "Логгер": 7,
+      "СЗА": 8,
+      "СЗМ": 9,
+      "Гл.Администратор": 10,
+      "Создатель": 11,
+      "Разработчик ботов и безопасности": 12
+    };
+
+    const userLevel = hierarchy[role] || 0;
+
+    if (action === 'Просмотр тикетов') return userLevel >= 1; // Мл.Модер может только смотреть жалобы на админов и апелляции
+    if (action === 'Управление тикетами игроков') return userLevel >= 2; // Модеры проверяют жалобы на игроков
+    if (action === 'Полный контроль тикетов') return userLevel >= 2; // Жалобы на админов и апелляции
+    
+    // Все остальные действия требуют уровня полноценной Администрации
+    return userLevel >= 5;
+  }
+
+  // Сортировка/фильтрация по клику на тег
+  function filterByTag(tagName) {
+    currentTagFilter = tagName;
+    document.querySelectorAll('#tags-container .tag').forEach(el => el.classList.remove('pop'));
+    event.target.classList.add('pop');
+    renderClientForums();
+  }
+
+  function triggerCreateForumShortcut() {
+    switchView('admin');
+  }
+
+  // === Окна авторизации (Discord API Emulation) ===
+  function openAuthModal() { document.getElementById('modal-auth').style.display = 'flex'; }
+  function closeAuthModal() { document.getElementById('modal-auth').style.display = 'none'; }
+  
+  function processAuthSubmit() {
+    const dName = document.getElementById('auth-discord-name').value.trim();
+    const rName = document.getElementById('auth-rp-name').value.trim();
+    const selectedRole = document.getElementById('auth-role-select').value;
+
+    if(!dName || !rName) { alert('Пожалуйста, укажите ваши данные!'); return; }
+
+    // Проверяем, существует ли уже игрок
+    let pObj = players.find(p => p.discord === dName);
+    if(!pObj) {
+      pObj = {
+        staticId: Math.floor(1000 + Math.random() * 9000),
+        discord: dName,
+        rpName: rName,
+        role: selectedRole,
+        balance: 1000,
+        regDate: new Date().toLocaleDateString('ru-RU'),
+        claimedDays: [1]
+      };
+      players.push(pObj);
+      saveAll();
+    }
+
+    currentUser = pObj;
+    sessionStorage.setItem('m_current_user', JSON.stringify(currentUser));
+    closeAuthModal();
+    renderClientAll();
+    alert(`Синхронизация успешна! Ваш статик ID: #${currentUser.staticId}`);
+  }
+
+  function logoutSession() {
+    currentUser = null;
+    sessionStorage.removeItem('m_current_user');
+    closeDiscordPanel();
+    switchView('main');
+    renderClientAll();
+  }
+
+  // Панель Дискорда
+  function openDiscordPanel() {
+    if(!currentUser) return;
+    document.getElementById('discord-overlay').style.display = 'flex';
+    setTimeout(() => {
+      document.getElementById('discord-panel-card').classList.add('open');
+    }, 10);
+    renderDiscordCard();
+  }
+
+  function closeDiscordPanel() {
+    document.getElementById('discord-panel-card').classList.remove('open');
+    setTimeout(() => {
+      document.getElementById('discord-overlay').style.display = 'none';
+    }, 200);
+  }
+
+  // === РЕНДЕР КЛИЕНТСКИХ ДАННЫХ ===
+  function renderClientAll() {
+    // Хедер
+    const hz = document.getElementById('auth-header-zone');
+    if(currentUser) {
+      const initial = currentUser.rpName.charAt(0);
+      hz.innerHTML = `<div class="header-avatar" onclick="openDiscordPanel()"><span style="font-weight:bold; font-size:14px; color:#fff;">${initial}</span></div>`;
+    } else {
+      hz.innerHTML = `
+        <button class="btn btn-outline" onclick="openAuthModal()">Вход</button>
+        <button class="btn btn-orange" onclick="openAuthModal()">Регистрация</button>
+      `;
+    }
+
+    // Статистика
+    document.getElementById('stat-forums').innerText = forums.length;
+    document.getElementById('stat-news').innerText = news.length;
+    document.getElementById('stat-cases').innerText = cases.length;
+
+    renderClientNews();
+    renderClientForums();
+    renderClientPlayers();
+  }
+
+  function renderClientNews() {
+    const container = document.getElementById('news-container');
+    container.innerHTML = news.map(n => `
+      <div class="news-card visible">
+        <div class="news-date">// ${n.date}</div>
+        <div class="news-title">${n.title}</div>
+        <div class="news-body">${n.body}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderClientForums() {
+    const container = document.getElementById('forums-list-container');
+    
+    // Фильтруем
+    let displayedForums = forums;
+    if(currentTagFilter !== 'all') {
+      displayedForums = forums.filter(f => f.tag === currentTagFilter);
+    }
+
+    // Собираем категории
+    const categories = {};
+    displayedForums.forEach(f => {
+      if(!categories[f.cat]) categories[f.cat] = [];
+      categories[f.cat].push(f);
+    });
+
+    let html = '';
+    
+    // Сначала рендерим три стандартных текстовых раздела (если они подходят под фильтр)
+    // Раздел 1: Правила
+    if(currentTagFilter === 'all' || currentTagFilter === 'Правила') {
+      html += generateStaticBlock("Правила", forums.filter(f => f.cat === "ПРАВИЛА"));
+    }
+    // Раздел 2: Создать Форум
+    if(currentTagFilter === 'all' || currentTagFilter === 'Объявления') {
+      html += generateStaticBlock("Создать форум", forums.filter(f => f.cat === "СОЗДАТЬ ФОРУМ"));
+    }
+
+    // Раздел 3: КЕЙСЫ (Обязательные 4 кейса из требований)
+    if(currentTagFilter === 'all') {
+      html += `
+        <div class="cat-block visible">
+          <div class="cat-title-bar"><div class="cat-name">Кейсы (Архив СУ ФСБ)</div></div>
+          <table class="forum-table">
+            <tbody>
+              ${cases.map(c => `
+                <tr>
+                  <td class="td-icon"><div class="f-icon">💼</div></td>
+                  <td class="td-info">
+                    <div class="f-name">${c.name} <span class="f-badge">${c.badge}</span></div>
+                    <div class="f-desc">${c.desc}</div>
+                  </td>
+                  <td class="td-num"><div class="f-num">1</div><div class="f-nlabel">Дело</div></td>
+                  <td class="td-num"><div class="f-num">8</div><div class="f-nlabel">Томов</div></td>
+                  <td class="td-last"><div class="f-last">Следователь:<br><span>Следственное Управление</span></div></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    // Раздел 4: Кастомные динамические категории из админки
+    for(let cat in categories) {
+      if(cat !== "ПРАВИЛА" && cat !== "СОЗДАТЬ ФОРУМ") {
+        html += generateStaticBlock(cat, categories[cat]);
+      }
+    }
+
+    container.innerHTML = html || `<div class="empty-state">Нет разделов, соответствующих выбранному тегу.</div>`;
+  }
+
+  function generateStaticBlock(catName, list) {
+    if(list.length === 0) return '';
+    return `
+      <div class="cat-block visible">
+        <div class="cat-title-bar"><div class="cat-name">${catName}</div></div>
+        <table class="forum-table">
+          <tbody>
+            ${list.map(f => `
+              <tr>
+                <td class="td-icon"><div class="f-icon">${f.icon}</div></td>
+                <td class="td-info">
+                  <div class="f-name">${f.name} <span class="f-badge" style="background:#555">${f.tag}</span></div>
+                  <div class="f-desc">${f.desc}</div>
+                </td>
+                <td class="td-num"><div class="f-num">${f.topics}</div><div class="f-nlabel">Тем</div></td>
+                <td class="td-num"><div class="f-num">${f.posts}</div><div class="f-nlabel">Постов</div></td>
+                <td class="td-last"><div class="f-last">Автор: <span>${f.author}</span><br>${f.time}</div></td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function renderClientPlayers() {
+    const container = document.getElementById('top-players-container');
+    if(players.length === 0) { container.innerHTML = '<div class="empty-state">Нет игроков</div>'; return; }
+    
+    // Показываем даже одного игрока, если он один в базе
+    container.innerHTML = players.map(p => `
+      <div class="user-item">
+        <div class="av">${p.rpName.charAt(0)}</div>
+        <div>
+          <div class="uname">${p.rpName}</div>
+          <div class="urole">${p.role}</div>
+        </div>
+        <div class="udot"></div>
+      </div>
+    `).join('');
+  }
+
+  // === РЕНДЕР ДИСКОРД КАРТОЧКИ ===
+  function renderDiscordCard() {
+    if(!currentUser) return;
+    
+    // Обновляем данные пользователя из живого массива
+    const liveUser = players.find(p => p.staticId === currentUser.staticId);
+    if(liveUser) currentUser = liveUser;
+
+    document.getElementById('dp-card-name').innerText = currentUser.discord;
+    document.getElementById('dp-card-balance').innerText = `${currentUser.balance} $`;
+    document.getElementById('dp-card-static').innerText = `ID Статик: #${currentUser.staticId}`;
+    document.getElementById('dp-card-regdate').innerText = currentUser.regDate;
+    document.getElementById('dp-avatar-box').innerText = currentUser.discord.charAt(0).toUpperCase();
+
+    // Стилизация баннера
+    const banner = document.getElementById('dp-profile-banner');
+    if(checkAccess(currentUser.role, 'Управление форумами')) {
+      banner.classList.add('is-admin');
+    } else {
+      banner.classList.remove('is-admin');
+    }
+
+    // Отрендерить Роли
+    const rZone = document.getElementById('dp-card-roles');
+    rZone.innerHTML = `
+      <div class="dp-role-badge"><div class="dp-role-dot"></div>${currentUser.role}</div>
+      <div class="dp-role-badge" style="border-color:#5865f2;"><div class="dp-role-dot" style="background:#5865f2;"></div>Синхронизирован</div>
+    `;
+
+    // Рендер Ежедневного пасса (Цикл бесконечной недели)
+    const passZone = document.getElementById('dp-pass-container');
+    let passHtml = '';
+    const baseRewards = [150, 200, 150, 200, 150, 200, 700]; // 7-й день бонус конца недели +500
+    
+    for(let d = 1; d <= 4; d++) {
+      const isClaimed = currentUser.claimedDays.includes(d);
+      passHtml += `
+        <div class="pass-day ${isClaimed ? 'claimed' : ''}" onclick="claimDayReward(${d}, ${baseRewards[d-1]})">
+          <div class="pass-day-num">День ${d}</div>
+          <div class="pass-day-reward">+${baseRewards[d-1]}</div>
+        </div>
+      `;
+    }
+    passZone.innerHTML = passHtml;
+
+    // Топ по балансу во вкладке профиля
+    const topBalZone = document.getElementById('dp-top-balance-list');
+    const sorted = [...players].sort((a,b) => b.balance - a.balance);
+    topBalZone.innerHTML = sorted.map((p, idx) => `
+      <div style="display:flex; justify-content:space-between; background:#2f3136; padding:8px; margin-bottom:4px; border-radius:4px; font-size:13px;">
+        <span>${idx+1}. ${p.rpName}</span>
+        <span style="color:var(--amber); font-weight:bold;">${p.balance} $</span>
+      </div>
+    `).join('');
+  }
+
+  function claimDayReward(day, reward) {
+    if(currentUser.claimedDays.includes(day)) { alert('Вы уже забрали эту награду!'); return; }
+    
+    currentUser.claimedDays.push(day);
+    currentUser.balance += reward;
+    saveAll();
+    renderDiscordCard();
+    renderClientAll();
+    alert(`Награда за День ${day} в размере ${reward}$ успешно получена!`);
+  }
+
+  // === АДМИН-ПАНЕЛЬ ФУНКЦИОНАЛ ===
+  function renderAdminTables() {
+    // Таблица форумов
+    document.getElementById('tbl-forums').innerHTML = forums.map(f => `
+      <tr>
+        <td><b>${f.cat}</b></td>
+        <td>${f.name}</td>
+        <td><span class="f-badge">${f.tag}</span></td>
+        <td><button class="action-btn-danger" onclick="admDel('forum', ${f.id})">Удалить</button></td>
+      </tr>
+    `).join('');
+
+    // Таблица кейсов
+    document.getElementById('tbl-cases').innerHTML = cases.map(c => `
+      <tr>
+        <td><b>${c.name}</b></td>
+        <td>${c.badge}</td>
+        <td><button class="action-btn-danger" onclick="admDel('case', ${c.id})">Удалить</button></td>
+      </tr>
+    `).join('');
+
+    // Таблица новостей
+    document.getElementById('tbl-news').innerHTML = news.map(n => `
+      <tr>
+        <td>${n.date}</td>
+        <td>${n.title}</td>
+        <td><button class="action-btn-danger" onclick="admDel('news', ${n.id})">Удалить</button></td>
+      </tr>
+    `).join('');
+
+    // Заполнение селекторов игроков для выдачи ролей и баланса
+    const pSelectRoles = document.getElementById('ar-player');
+    const pSelectBal = document.getElementById('ab-p-select');
+    
+    const options = players.map(p => `<option value="${p.staticId}">${p.rpName} [#${p.staticId}] (Роль: ${p.role})</option>`).join('');
+    pSelectRoles.innerHTML = options;
+    pSelectBal.innerHTML = options;
+
+    // Рендер Жалоб и Апелляций в зависимости от прав
+    renderAdminTickets();
+  }
+
+  function renderAdminTickets() {
+    const box = document.getElementById('admin-tickets-container');
+    let html = '';
+
+    tickets.forEach(t => {
+      let canView = checkAccess(currentUser.role, 'Просмотр тикетов');
+      let canManage = false;
+
+      if(t.type === 'жалоба' && t.target === 'игрок') {
+        canManage = checkAccess(currentUser.role, 'Управление тикетами игроков');
+      } else {
+        canManage = checkAccess(currentUser.role, 'Полный контроль тикетов');
+      }
+
+      if(canView) {
+        html += `
+          <div style="background:var(--bg3); border:1px solid var(--border); padding:14px; margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span style="text-transform:uppercase; font-size:11px; font-family:monospace; color:var(--orange);">[${t.type.toUpperCase()}]</span>
+              <span style="color:var(--amber); font-size:12px;">Статус: ${t.status}</span>
+            </div>
+            <div style="font-weight:bold; color:#fff; margin-bottom:4px;">${t.title}</div>
+            <p style="font-size:13px; color:var(--muted); margin-bottom:10px;">${t.desc}</p>
+            ${canManage && t.status === 'Открыта' ? `<button class="action-btn-success" onclick="admResolveTicket(${t.id})">Закрыть дело / Рассмотрено</button>` : ''}
+          </div>
+        `;
+      }
+    });
+
+    box.innerHTML = html || '<div class="empty-state">У вашей роли нет доступа к архиву обращений либо тикеты отсутствуют.</div>';
+  }
+
+  function admResolveTicket(id) {
+    const t = tickets.find(ticket => ticket.id === id);
+    if(t) {
+      t.status = "Рассмотрено / Закрыто";
+      alert('Обращение успешно обработано и закрыто!');
+      renderAdminTables();
+    }
+  }
+
+  function admAddForum() {
+    const cat = document.getElementById('af-cat').value.trim().toUpperCase();
+    const name = document.getElementById('af-name').value.trim();
+    const desc = document.getElementById('af-desc').value.trim();
+    const tag = document.getElementById('af-tag').value;
+    const icon = document.getElementById('af-icon').value.trim();
+
+    if(!cat || !name || !desc) { alert('Заполните ключевые поля!'); return; }
+
+    forums.push({
+      id: Date.now(), cat, name, desc, tag, icon: icon || "📁",
+      topics: 0, posts: 0, author: currentUser.rpName, time: "Только что"
+    });
+    saveAll();
+    renderAdminTables();
+    renderClientAll();
+    alert('Раздел создан!');
+  }
+
+  function admAddCase() {
+    const name = document.getElementById('ac-name').value.trim();
+    const badge = document.getElementById('ac-badge').value.trim().toUpperCase();
+    const desc = document.getElementById('ac-desc').value.trim();
+
+    if(!name || !desc) { alert('Укажите название дела и суть дела!'); return; }
+
+    cases.push({ id: Date.now(), name, badge: badge || "INFO", desc });
+    saveAll();
+    renderAdminTables();
+    renderClientAll();
+    alert('Кейс добавлен в архив!');
+  }
+
+  function admAddNews() {
+    const title = document.getElementById('an-title').value.trim();
+    const body = document.getElementById('an-body').value.trim();
+
+    if(!title || !body) { alert('Заполните новость!'); return; }
+
+    const now = new Date();
+    const dStr = `${String(now.getDate()).padStart(2,'0')}.${String(now.getMonth()+1).padStart(2,'0')}.${now.getFullYear()}`;
+
+    news.unshift({ id: Date.now(), date: dStr, title, body });
+    saveAll();
+    renderAdminTables();
+    renderClientAll();
+    alert('Новость выпущена на фронт!');
+  }
+
+  function admChangeRole(isIssue) {
+    const staticId = parseInt(document.getElementById('ar-player').value);
+    const roleName = document.getElementById('ar-role').value;
+
+    // Проверка прав: Выдавать роли может только Создатель и РБИБ (Разработчик ботов и безопасности)
+    if(currentUser.role !== 'Создатель' && currentUser.role !== 'Разработчик ботов и безопасности') {
+      alert('Ошибка доступа! Роли могут выдавать только Создатель и сотрудники РБИБ.');
+      return;
+    }
+
+    const p = players.find(player => player.staticId === staticId);
+    if(p) {
+      p.role = isIssue ? roleName : "Игрок";
+      saveAll();
+      renderAdminTables();
+      alert(`Права статика #${staticId} успешно обновлены.`);
+    }
+  }
+
+  function admUpdateBalance() {
+    const staticId = parseInt(document.getElementById('ab-p-select').value);
+    const amount = parseInt(document.getElementById('ab-p-amount').value);
+
+    if(isNaN(amount)) return;
+
+    const p = players.find(player => player.staticId === staticId);
+    if(p) {
+      p.balance = amount;
+      saveAll();
+      renderAdminTables();
+      alert('Счет обновлен.');
+    }
+  }
+
+  function admDel(type, id) {
+    if(!confirm('Подтверждаете удаление объекта?')) return;
+    if(type === 'forum') forums = forums.filter(f => f.id !== id);
+    if(type === 'case') cases = cases.filter(c => c.id !== id);
+    if(type === 'news') news = news.filter(n => n.id !== id);
+    saveAll();
+    renderAdminTables();
+    renderClientAll();
+  }
+
+  window.onload = function() {
+    renderClientAll();
+  };
+</script>
+</body>
+</html>
